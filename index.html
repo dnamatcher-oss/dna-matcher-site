@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNA Matcher — приложение для ДНК-совпадений</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0a0a0a;
+      color: #ededed;
+      line-height: 1.6;
+    }
+    .hero {
+      text-align: center;
+      padding: 80px 20px 60px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .logo { font-size: 48px; margin-bottom: 16px; }
+    h1 { font-size: 48px; font-weight: 700; margin-bottom: 16px; }
+    .subtitle {
+      font-size: 20px;
+      color: #888;
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: #2563eb; color: white; }
+    .btn-secondary {
+      background: none;
+      color: #ededed;
+      border: 1px solid #333;
+    }
+    .section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    .section h2 {
+      font-size: 32px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .feature {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .feature-icon { font-size: 32px; margin-bottom: 12px; }
+    .feature h3 { font-size: 18px; margin-bottom: 8px; }
+    .feature p { color: #888; font-size: 14px; }
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .plan {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+    }
+    .plan.featured { border-color: #2563eb; }
+    .plan-name { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .plan-price { font-size: 36px; font-weight: 700; color: #2563eb; margin-bottom: 16px; }
+    .plan-features { list-style: none; text-align: left; }
+    .plan-features li { padding: 6px 0; color: #888; font-size: 14px; }
+    .plan-features li::before { content: "✓ "; color: #22c55e; }
+    .install {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 40px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .install h3 { font-size: 22px; margin-bottom: 20px; }
+    .install ol { padding-left: 20px; }
+    .install li { padding: 8px 0; color: #888; }
+    .install li strong { color: #ededed; }
+    .download-btn {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      padding: 16px 40px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 24px;
+    }
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #444;
+      border-top: 1px solid #222;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="logo">🧬</div>
+    <h1>DNA Matcher</h1>
+    <p class="subtitle">
+      Управляйте ДНК-совпадениями из разных сервисов в одном месте.
+      Находите родственников, стройте карты происхождения.
+    </p>
+    <div class="buttons">
+      <a href="#download" class="btn btn-primary">⬇️ Скачать для Windows</a>
+      <a href="#features" class="btn btn-secondary">Узнать больше</a>
+    </div>
+  </div>
+
+  <div class="section" id="features">
+    <h2>Возможности</h2>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">📥</div>
+        <h3>Импорт из FTDNA, GEDmatch, Familio</h3>
+        <p>Загружайте тысячи совпадений одним кликом через CSV файл</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌍</div>
+        <h3>Карта происхождения</h3>
+        <p>Визуализируйте места рождения предков ваших совпадений на карте мира</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🧮</div>
+        <h3>Калькулятор родства</h3>
+        <p>Определяйте степень родства по cM на основе данных Shared cM Project 4.0</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <h3>Аналитика</h3>
+        <p>Статистика по гаплогруппам, динамика добавления, топ совпадений</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">👥</div>
+        <h3>Несколько тестируемых</h3>
+        <p>Ведите базы для всей семьи — свой тест, тест мамы, папы, бабушки</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <h3>Локальное хранение</h3>
+        <p>Все данные хранятся на вашем компьютере. Никакой утечки данных</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="pricing">
+    <h2>Цены</h2>
+    <div class="pricing">
+      <div class="plan">
+        <div class="plan-name">Бесплатно</div>
+        <div class="plan-price">0 ₽</div>
+        <ul class="plan-features">
+          <li>До 50 совпадений</li>
+          <li>1 проект</li>
+          <li>Ручной ввод</li>
+          <li>Калькулятор родства</li>
+        </ul>
+      </div>
+      <div class="plan featured">
+        <div class="plan-name">Pro — месяц</div>
+        <div class="plan-price">199 ₽</div>
+        <ul class="plan-features">
+          <li>Безлимитные записи</li>
+          <li>До 5 проектов</li>
+          <li>Импорт CSV</li>
+          <li>Все карты и аналитика</li>
+          <li>Экспорт данных</li>
+          <li>Поиск дубликатов</li>
+        </ul>
+      </div>
+      <div class="plan featured">
+        <div class="plan-name">Pro — год</div>
+        <div class="plan-price">990 ₽</div>
+        <ul class="plan-features">
+          <li>Всё из Pro месяц</li>
+          <li>Экономия 44%</li>
+          <li>= 83 ₽/месяц</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="download">
+    <h2>Скачать</h2>
+    <div class="install">
+      <h3>🪟 Windows</h3>
+      <ol>
+        <li>Нажмите кнопку «Скачать» ниже</li>
+        <li>Запустите скачанный файл <strong>DNA Matcher Setup.exe</strong></li>
+        <li>Если появится предупреждение Windows Defender — нажмите <strong>«Подробнее»</strong> → <strong>«Всё равно запустить»</strong></li>
+        <li>Следуйте инструкциям установщика</li>
+        <li>Запустите DNA Matcher из меню Пуск или с рабочего стола</li>
+      </ol>
+      <a href="RELEASE_URL_PLACEHOLDER" class="download-btn">⬇️ Скачать DNA Matcher для Windows</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>DNA Matcher · Сделано для русскоязычного сообщества генеалогов</p>
+    <p style="margin-top: 8px;">
+      <a href="https://github.com/dnamatcher-oss/dna-matcher-desktop/issues"
+         style="color: #444;">Сообщить об ошибке</a>
+    </p>
+  </footer>
+
+</body>
+</html>
